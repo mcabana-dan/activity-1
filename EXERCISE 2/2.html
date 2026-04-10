@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Philippine Heroes</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Georgia, serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(rgba(35, 22, 15, 0.78), rgba(35, 22, 15, 0.78)),
+                  url("479af4c80611a0f7461cad6c69aa0506.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #fff8ee;
+    }
+
+    header {
+      text-align: center;
+      padding: 50px 20px 35px;
+      background: rgba(85, 53, 31, 0.45);
+      backdrop-filter: blur(5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    header h1 {
+      font-size: 42px;
+      color: #ffd89a;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.35);
+    }
+
+    header p {
+      font-size: 17px;
+      color: #f7e4c5;
+      max-width: 850px;
+      margin: auto;
+      line-height: 1.8;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      text-align: center;
+      padding: 14px;
+      background: rgba(55, 33, 18, 0.92);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    nav a {
+      color: #ffe4b5;
+      text-decoration: none;
+      margin: 0 16px;
+      font-weight: bold;
+      transition: 0.3s;
+      font-size: 16px;
+    }
+
+    nav a:hover {
+      color: #ffd36b;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 30px auto;
+    }
+
+    .section-box {
+      background: rgba(101, 66, 40, 0.35);
+      border: 1px solid rgba(255, 220, 170, 0.15);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+
+    .section-box h2 {
+      color: #ffd89a;
+      margin-bottom: 15px;
+      font-size: 28px;
+    }
+
+    .section-box p {
+      line-height: 1.8;
+      font-size: 16px;
+      color: #f7e8d3;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 24px;
+      margin-top: 25px;
+      align-items: stretch;
+    }
+
+    .hero-card {
+      text-decoration: none;
+      color: white;
+      display: block;
+      background: rgba(120, 79, 44, 0.40);
+      border: 1px solid rgba(255, 220, 170, 0.14);
+      padding: 20px 16px;
+      border-radius: 20px;
+      transition: 0.3s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.20);
+      min-height: 250px;
+    }
+
+    .hero-card:hover {
+      transform: translateY(-6px);
+      background: rgba(140, 92, 52, 0.52);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.28);
+    }
+
+    .hero-card .image-wrap {
+      width: 125px;
+      height: 125px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid #f0c472;
+      background: #d7c3a4;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-card h3 {
+      margin-top: 6px;
+      color: #ffe4b5;
+      font-size: 19px;
+      text-align: center;
+    }
+
+    .hero-card p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #f3d8b2;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .click-note {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #ffd36b;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .hero-section {
+      scroll-margin-top: 90px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    th {
+      background: linear-gradient(90deg, #8b5a2b, #b67a39);
+      color: white;
+      padding: 14px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    td {
+      padding: 14px;
+      border: 1px solid rgba(255, 230, 190, 0.12);
+      background: rgba(88, 57, 34, 0.35);
+      color: #fff1de;
+      line-height: 1.8;
+      vertical-align: top;
+    }
+
+    .label {
+      width: 220px;
+      font-weight: bold;
+      color: #ffd89a;
+      background: rgba(120, 79, 44, 0.42);
+    }
+
+    form {
+      display: grid;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #ffe4b5;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.08);
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #e7d4bb;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #f0c472;
+      box-shadow: 0 0 8px rgba(240,196,114,0.3);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    button {
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      background: linear-gradient(90deg, #8b5a2b, #c2853f);
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.02);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 15px;
+      color: #ffd36b;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(45, 28, 17, 0.88);
+      color: #f3dbc1;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      nav a {
+        display: inline-block;
+        margin: 6px 8px;
+      }
+
+      table {
+        font-size: 14px;
+      }
+
+      .label {
+        width: 150px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 18px;
+      }
+
+      .hero-card {
+        min-height: 230px;
+        padding: 16px 12px;
+      }
+
+      .hero-card .image-wrap {
+        width: 110px;
+        height: 110px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="home">
+    <h1><i class="fa-solid fa-book-open-reader"></i> Philippine Heroes</h1>
+    <p>
+      This webpage is about some of the well-known heroes of the Philippines.
+    </p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#form">Form</a>
+  </nav>
+
+  <div class="container">
+
+    <section class="section-box">
+      <h2>Philippine Heroes</h2>
+      <p>
+        Filipino heroes played a very important role in the history of the country.
+        They showed courage, intelligence, patriotism, and sacrifice in times of hardship.
+        Some of them used writing and peaceful reform, while others used leadership and resistance
+        to fight for freedom. Their stories continue to inspire Filipinos today because they remind
+        us of the value of love for country, unity, and bravery.
+      </p>
+    </section>
+
+    <section id="gallery" class="section-box">
+      <h2>Gallery of Heroes</h2>
+      <p>Click any hero below.</p>
+
+      <div class="gallery">
+        <a href="#rizal" class="hero-card">
+          <div class="image-wrap">
+            <img src="jose rizal.jpg" alt="Jose Rizal">
+          </div>
+          <h3>Jose Rizal</h3>
+          <p>National Hero of the Philippines</p>
+          <div class="click-note">Click to view table</div>
+        </a>
+
+        <a href="#bonifacio" class="hero-card">
+          <div class="image-wrap">
+            <img src="andres bonifacio.jpg" alt="Andres Bonifacio">
+          </div>
+          <h3>Andres Bonifacio</h3>
+          <p>Founder of the Katipunan</p>
+          <div class="click-note">Click to view table</div>
+        </a>
+
+        <a href="#aguinaldo" class="hero-card">
+          <div class="image-wrap">
+            <img src="Emilio aguinaldo.jpg" alt="Emilio Aguinaldo">
+          </div>
+          <h3>Emilio Aguinaldo</h3>
+          <p>First President of the Philippines</p>
+          <div class="click-note">Click to view table</div>
+        </a>
+
+        <a href="#luna" class="hero-card">
+          <div class="image-wrap">
+            <img src="Antonio Luna.jpg" alt="Antonio Luna">
+          </div>
+          <h3>Antonio Luna</h3>
+          <p>Brilliant General and Strategist</p>
+          <div class="click-note">Click to view table</div>
+        </a>
+
+        <a href="#mabini" class="hero-card">
+          <div class="image-wrap">
+            <img src="Apolinario mabini.jpg" alt="Apolinario Mabini">
+          </div>
+          <h3>Apolinario Mabini</h3>
+          <p>The Great Political Thinker</p>
+          <div class="click-note">Click to view table</div>
+        </a>
+
+        <a href="#jacinto" class="hero-card">
+          <div class="image-wrap">
+            <img src="Emilio Jacinto.jpg" alt="Emilio Jacinto">
+          </div>
+          <h3>Emilio Jacinto</h3>
+          <p>Brains of the Katipunan</p>
+          <div class="click-note">Click to view table</div>
+        </a>
+
+        <a href="#delpilar" class="hero-card">
+          <div class="image-wrap">
+            <img src="Marcelo.jpg" alt="Marcelo H. del Pilar">
+          </div>
+          <h3>Marcelo H. del Pilar</h3>
+          <p>Writer and Reformist</p>
+          <div class="click-note">Click to view table</div>
+        </a>
+
+        <a href="#melchora" class="hero-card">
+          <div class="image-wrap">
+            <img src="Melchora.jpg" alt="Melchora Aquino">
+          </div>
+          <h3>Melchora Aquino</h3>
+          <p>Tandang Sora</p>
+          <div class="click-note">Click to view table</div>
+        </a>
+
+        <a href="#gabriela" class="hero-card">
+          <div class="image-wrap">
+            <img src="Gabriela.jpg" alt="Gabriela Silang">
+          </div>
+          <h3>Gabriela Silang</h3>
+          <p>Woman Hero and Leader</p>
+          <div class="click-note">Click to view table</div>
+        </a>
+
+        <a href="#silang" class="hero-card">
+          <div class="image-wrap">
+            <img src="Diego.jpg" alt="Diego Silang">
+          </div>
+          <h3>Diego Silang</h3>
+          <p>Hero of Ilocano Resistance</p>
+          <div class="click-note">Click to view table</div>
+        </a>
+      </div>
+    </section>
+
+    <section id="rizal" class="section-box hero-section">
+      <h2>Jose Rizal</h2>
+      <table>
+        <tr>
+          <th colspan="2">Jose Rizal Information</th>
+        </tr>
+        <tr>
+          <td class="label">Full Name</td>
+          <td>Dr. Jose Protasio Rizal Mercado y Alonso Realonda</td>
+        </tr>
+        <tr>
+          <td class="label">Birth</td>
+          <td>June 19, 1861, Calamba, Laguna</td>
+        </tr>
+        <tr>
+          <td class="label">Known For</td>
+          <td>National hero, writer, doctor, and reform advocate</td>
+        </tr>
+        <tr>
+          <td class="label">Biography</td>
+          <td>
+            Jose Rizal was one of the most important heroes in the Philippines.
+            He became known because of his intelligence, writings, and strong love for his country.
+            Through his novels <i>Noli Me Tangere</i> and <i>El Filibusterismo</i>, he showed the abuse
+            and injustice experienced by Filipinos during the Spanish colonial period.
+            His works opened the minds of many people and helped awaken nationalism.
+            Rizal believed that education, discipline, and peaceful reform were important in improving society.
+            Even though he did not lead a violent revolution, his ideas inspired many Filipinos to stand up for freedom.
+          </td>
+        </tr>
+      </table>
+      <a href="#gallery" class="back-link">Back to Gallery</a>
+    </section>
+
+    <section id="bonifacio" class="section-box hero-section">
+      <h2>Andres Bonifacio</h2>
+      <table>
+        <tr>
+          <th colspan="2">Andres Bonifacio Information</th>
+        </tr>
+        <tr>
+          <td class="label">Birth</td>
+          <td>November 30, 1863, Tondo, Manila</td>
+        </tr>
+        <tr>
+          <td class="label">Known For</td>
+          <td>Founder of the Katipunan and leader of the revolution</td>
+        </tr>
+        <tr>
+          <td class="label">Biography</td>
+          <td>
+            Andres Bonifacio is remembered as the Father of the Philippine Revolution.
+            He founded the Katipunan, a secret organization that aimed to free the Philippines from Spanish rule.
+            He believed that freedom could not be achieved only through words, so he encouraged direct action.
+            Bonifacio inspired many ordinary Filipinos to join the fight for independence.
+            His courage, leadership, and determination made him one of the strongest symbols of resistance in Philippine history.
+          </td>
+        </tr>
+      </table>
+      <a href="#gallery" class="back-link">Back to Gallery</a>
+    </section>
+
+    <section id="aguinaldo" class="section-box hero-section">
+      <h2>Emilio Aguinaldo</h2>
+      <table>
+        <tr>
+          <th colspan="2">Emilio Aguinaldo Information</th>
+        </tr>
+        <tr>
+          <td class="label">Birth</td>
+          <td>March 22, 1869, Kawit, Cavite</td>
+        </tr>
+        <tr>
+          <td class="label">Known For</td>
+          <td>First President of the Philippines</td>
+        </tr>
+        <tr>
+          <td class="label">Biography</td>
+          <td>
+            Emilio Aguinaldo was one of the most important leaders during the struggle for independence.
+            He led Filipino forces during the revolution and later became the first President of the Philippines.
+            He is well known for declaring Philippine independence on June 12, 1898.
+            Aguinaldo played a major role in the establishment of the First Philippine Republic.
+            His leadership made him one of the central figures in early Philippine nationhood.
+          </td>
+        </tr>
+      </table>
+      <a href="#gallery" class="back-link">Back to Gallery</a>
+    </section>
+
+    <section id="luna" class="section-box hero-section">
+      <h2>Antonio Luna</h2>
+      <table>
+        <tr>
+          <th colspan="2">Antonio Luna Information</th>
+        </tr>
+        <tr>
+          <td class="label">Birth</td>
+          <td>October 29, 1866, Binondo, Manila</td>
+        </tr>
+        <tr>
+          <td class="label">Known For</td>
+          <td>Brilliant general and military strategist</td>
+        </tr>
+        <tr>
+          <td class="label">Biography</td>
+          <td>
+            Antonio Luna was a brave and intelligent general who defended the country during a difficult time.
+            He was known for his discipline, strong leadership, and military skill.
+            Luna wanted the Filipino army to become organized and united.
+            He was very serious in his duty and gave his full effort to protect the nation.
+            Because of his service and sacrifice, he became one of the most respected heroes in Philippine history.
+          </td>
+        </tr>
+      </table>
+      <a href="#gallery" class="back-link">Back to Gallery</a>
+    </section>
+
+    <section id="mabini" class="section-box hero-section">
+      <h2>Apolinario Mabini</h2>
+      <table>
+        <tr>
+          <th colspan="2">Apolinario Mabini Information</th>
+        </tr>
+        <tr>
+          <td class="label">Birth</td>
+          <td>July 23, 1864, Tanauan, Batangas</td>
+        </tr>
+        <tr>
+          <td class="label">Known For</td>
+          <td>The Sublime Paralytic and political thinker</td>
+        </tr>
+        <tr>
+          <td class="label">Biography</td>
+          <td>
+            Apolinario Mabini was one of the brightest minds of the revolution.
+            Even with his physical disability, he continued to serve the country through his wisdom and ideas.
+            He helped guide the government of the First Philippine Republic.
+            Mabini believed that freedom should be guided by honesty, discipline, and good leadership.
+            He became a symbol of intelligence, patriotism, and dedication to national progress.
+          </td>
+        </tr>
+      </table>
+      <a href="#gallery" class="back-link">Back to Gallery</a>
+    </section>
+
+    <section id="jacinto" class="section-box hero-section">
+      <h2>Emilio Jacinto</h2>
+      <table>
+        <tr>
+          <th colspan="2">Emilio Jacinto Information</th>
+        </tr>
+        <tr>
+          <td class="label">Birth</td>
+          <td>December 15, 1875, Manila</td>
+        </tr>
+        <tr>
+          <td class="label">Known For</td>
+          <td>Brains of the Katipunan</td>
+        </tr>
+        <tr>
+          <td class="label">Biography</td>
+          <td>
+            Emilio Jacinto was one of the youngest heroes of the revolution, but he was very intelligent and wise.
+            He wrote the Kartilya ng Katipunan, which taught members about values, discipline, and love for the country.
+            He helped shape the ideals of the revolutionary movement.
+            His courage and deep understanding of patriotism made him an important figure in Philippine history.
+          </td>
+        </tr>
+      </table>
+      <a href="#gallery" class="back-link">Back to Gallery</a>
+    </section>
+
+    <section id="delpilar" class="section-box hero-section">
+      <h2>Marcelo H. del Pilar</h2>
+      <table>
+        <tr>
+          <th colspan="2">Marcelo H. del Pilar Information</th>
+        </tr>
+        <tr>
+          <td class="label">Birth</td>
+          <td>August 30, 1850, Bulacan</td>
+        </tr>
+        <tr>
+          <td class="label">Known For</td>
+          <td>Writer, journalist, and reformist</td>
+        </tr>
+        <tr>
+          <td class="label">Biography</td>
+          <td>
+            Marcelo H. del Pilar used his writings to fight injustice during the Spanish period.
+            He became one of the leading voices of the Propaganda Movement.
+            Through his articles and essays, he encouraged reform and equal treatment for Filipinos.
+            He believed that truth and education could help the country move forward.
+            His contributions in journalism made him one of the great heroes of the nation.
+          </td>
+        </tr>
+      </table>
+      <a href="#gallery" class="back-link">Back to Gallery</a>
+    </section>
+
+    <section id="melchora" class="section-box hero-section">
+      <h2>Melchora Aquino</h2>
+      <table>
+        <tr>
+          <th colspan="2">Melchora Aquino Information</th>
+        </tr>
+        <tr>
+          <td class="label">Birth</td>
+          <td>January 6, 1812, Caloocan</td>
+        </tr>
+        <tr>
+          <td class="label">Known For</td>
+          <td>Tandang Sora and supporter of revolutionaries</td>
+        </tr>
+        <tr>
+          <td class="label">Biography</td>
+          <td>
+            Melchora Aquino, also known as Tandang Sora, was a kind and brave woman who helped Filipino revolutionaries.
+            She gave them food, shelter, and comfort during the struggle.
+            Because of her support, she became known as the Mother of the Katipunan.
+            Her actions showed that heroism can also be expressed through care, sacrifice, and service to others.
+          </td>
+        </tr>
+      </table>
+      <a href="#gallery" class="back-link">Back to Gallery</a>
+    </section>
+
+    <section id="gabriela" class="section-box hero-section">
+      <h2>Gabriela Silang</h2>
+      <table>
+        <tr>
+          <th colspan="2">Gabriela Silang Information</th>
+        </tr>
+        <tr>
+          <td class="label">Birth</td>
+          <td>March 19, 1731, Ilocos Sur</td>
+        </tr>
+        <tr>
+          <td class="label">Known For</td>
+          <td>Woman leader of resistance against Spain</td>
+        </tr>
+        <tr>
+          <td class="label">Biography</td>
+          <td>
+            Gabriela Silang became one of the strongest female heroes of the Philippines.
+            After the death of her husband, Diego Silang, she continued leading the resistance against Spanish rule.
+            She showed courage, strength, and leadership in a time of conflict.
+            Her bravery proved that women also played an important role in the fight for freedom.
+          </td>
+        </tr>
+      </table>
+      <a href="#gallery" class="back-link">Back to Gallery</a>
+    </section>
+
+    <section id="silang" class="section-box hero-section">
+      <h2>Diego Silang</h2>
+      <table>
+        <tr>
+          <th colspan="2">Diego Silang Information</th>
+        </tr>
+        <tr>
+          <td class="label">Birth</td>
+          <td>December 16, 1730, La Union</td>
+        </tr>
+        <tr>
+          <td class="label">Known For</td>
+          <td>Leader of the Ilocano revolt</td>
+        </tr>
+        <tr>
+          <td class="label">Biography</td>
+          <td>
+            Diego Silang was an early Filipino hero who fought against Spanish rule in the Ilocos region.
+            He wanted fair treatment and better leadership for his people.
+            He became known for his courage and determination in standing up against oppression.
+            His efforts inspired others, and his legacy was continued by Gabriela Silang.
+          </td>
+        </tr>
+      </table>
+      <a href="#gallery" class="back-link">Back to Gallery</a>
+    </section>
+
+    <section id="form" class="section-box">
+      <h2>Favorite Hero Form</h2>
+      <p>Fill out the form below.</p>
+
+      <form>
+        <label for="fullname">What is your name?</label>
+        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required minlength="3">
+
+        <label for="favoritehero">Who is your favorite Philippine hero?</label>
+        <select id="favoritehero" name="favoritehero" required>
+          <option value="">Choose a hero</option>
+          <option>Jose Rizal</option>
+          <option>Andres Bonifacio</option>
+          <option>Emilio Aguinaldo</option>
+          <option>Antonio Luna</option>
+          <option>Apolinario Mabini</option>
+          <option>Emilio Jacinto</option>
+          <option>Marcelo H. del Pilar</option>
+          <option>Melchora Aquino</option>
+          <option>Gabriela Silang</option>
+          <option>Diego Silang</option>
+        </select>
+
+        <label for="reason">Why is that your favorite hero?</label>
+        <textarea id="reason" name="reason" placeholder="Write your reason here" required></textarea>
+
+        <label for="email">What is your email?</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+        <button type="submit"><i class="fa-solid fa-paper-plane"></i> Submit</button>
+      </form>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Philippine Heroes | Mark Daniel Cabana</p>
+  </footer>
+
+</body>
+</html>

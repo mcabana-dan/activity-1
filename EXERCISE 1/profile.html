@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Profile Page</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1e1e2f, #23243a, #2f2f46);
+      color: #f1f1f1;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      animation: slideDown 1.2s ease;
+    }
+
+    header h1 {
+      font-size: 38px;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    header p {
+      font-size: 17px;
+      color: #d1d5db;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      text-align: center;
+      padding: 16px;
+      background: rgba(15, 15, 25, 0.75);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    nav a {
+      color: #f9fafb;
+      text-decoration: none;
+      margin: 0 18px;
+      font-weight: bold;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    nav a i {
+      margin-right: 6px;
+    }
+
+    nav a:hover {
+      color: #a78bfa;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 30px auto;
+    }
+
+    section {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 25px;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      animation: fadeUp 1s ease;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .profile img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #8b5cf6;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.35);
+      animation: floatImage 3s ease-in-out infinite;
+    }
+
+    .profile-text h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      color: #c4b5fd;
+    }
+
+    .profile-text p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #e5e7eb;
+    }
+
+    .section-title {
+      font-size: 28px;
+      margin-bottom: 18px;
+      color: #c4b5fd;
+      border-left: 5px solid #8b5cf6;
+      padding-left: 12px;
+    }
+
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .skills-table th,
+    .skills-table td {
+      padding: 14px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .skills-table th {
+      background: linear-gradient(90deg, #6d28d9, #7c3aed);
+      color: white;
+    }
+
+    .skills-table td {
+      background: rgba(255,255,255,0.05);
+      color: #f3f4f6;
+    }
+
+    .skills-table tr:hover td {
+      background: rgba(139, 92, 246, 0.15);
+    }
+
+    form {
+      display: grid;
+      gap: 15px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #f3f4f6;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      outline: none;
+      background: rgba(255,255,255,0.07);
+      color: white;
+      font-size: 15px;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #cbd5e1;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 10px rgba(139,92,246,0.3);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    button {
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(90deg, #6d28d9, #2563eb);
+      transition: 0.3s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    }
+
+    button:hover {
+      transform: scale(1.03);
+      background: linear-gradient(90deg, #7c3aed, #3b82f6);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      background: rgba(0,0,0,0.3);
+      color: #d1d5db;
+      margin-top: 20px;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatImage {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .profile {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 8px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1><i class="fa-solid fa-user"></i> My Personal Profile</h1>
+    
+  </header>
+
+  <nav>
+    <a href="#home"><i class="fa-solid fa-house"></i>Home</a>
+    <a href="#about"><i class="fa-solid fa-circle-user"></i>About</a>
+    <a href="#skills"><i class="fa-solid fa-laptop-code"></i>Skills</a>
+    <a href="#contact"><i class="fa-solid fa-envelope"></i>Contact</a>
+  </nav>
+
+  <div class="container">
+
+    <section id="home">
+      <div class="profile">
+        <img src="daniel.img" alt="Profile Picture">
+        <div class="profile-text">
+          <h2>Welcome to My Page</h2>
+          <p>
+            Hello! My name is Mark Daniel A. Cabana. This personal profile page.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title"><i class="fa-solid fa-address-card"></i> About Me</h2>
+      <p style="line-height: 1.8; color: #e5e7eb;">
+        I am a student who enjoys learning about technology and web design. I like reading, coding,
+        playing instruments, singing, and chess. I want to improve my skills and create websites
+        that are both useful and beautiful.
+      </p>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title"><i class="fa-solid fa-gears"></i> My Skills</h2>
+      <table class="skills-table">
+        <tr>
+          <th>Skill</th>
+          <th>Level</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td>HTML</td>
+          <td>Intermediate</td>
+          <td>Can build clean webpage structure</td>
+        </tr>
+        <tr>
+          <td>CSS</td>
+          <td>Intermediate</td>
+          <td>Can style pages beautifully</td>
+        </tr>
+        <tr>
+          <td>JavaScript</td>
+          <td>Beginner</td>
+          <td>Can add simple interactions</td>
+        </tr>
+        <tr>
+          <td>Communication</td>
+          <td>Good</td>
+          <td>Can work well with others</td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title"><i class="fa-solid fa-paper-plane"></i> Contact Me</h2>
+      <form>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+
+        <button type="submit"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+      </form>
+    </section>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 My Personal Profile | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>
